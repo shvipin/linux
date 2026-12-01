@@ -767,7 +767,8 @@ static long vfio_pin_pages_remote(struct vfio_dma *dma, unsigned long vaddr,
 			if (ret < 0)
 				goto unpin_out;
 
-			if (!*pfn_base) {
+			/* pfn 0 is a valid base, so test pinned instead. */
+			if (!pinned) {
 				*pfn_base = pfn;
 				pfnmap = vfio_batch_is_pfnmap(batch);
 			} else if (pfnmap != vfio_batch_is_pfnmap(batch)) {
